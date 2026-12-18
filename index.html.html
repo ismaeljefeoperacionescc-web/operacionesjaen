@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Cuadrante Jaén</title>
+<meta name="claude:search" content="Cuadrante mensual de repartidores que viajan a la provincia de Jaén. Se toca un día para apuntar quién va y en qué vehículo, y una pestaña de estadísticas cuenta cuántas veces ha ido cada persona en el mes. Parecido a un calendario de turnos o planificador de rutas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#1c1e21;--mu:#6b7280;--cd:#f3f4f6;--ln:#e5e7eb;--ac:#1f4e79;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#eceef1;--mu:#9aa1ab;--cd:#222529;--ln:#33373d;--ac:#7db3e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#eceef1;--mu:#9aa1ab;--cd:#222529;--ln:#33373d;--ac:#7db3e6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:14px 12px 40px}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+h1{font-size:20px;margin:0;text-transform:capitalize;text-align:center;flex:1}
+.nv{width:40px;height:40px;border-radius:10px;border:1px solid var(--ln);background:var(--cd);font-size:20px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px 6px;border:1px solid var(--ln);background:var(--cd);border-radius:10px;font-weight:600}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wd{text-align:center;font-weight:700;color:var(--mu);padding:4px 0}
+.day{min-height:68px;padding:5px 4px;border:1px solid var(--ln);background:var(--cd);border-radius:10px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative}
+.day.we{background:color-mix(in srgb,#f97316 12%,var(--cd))}
+.day.td{outline:2px solid var(--ac)}
+.day b{font-size:14px}
+.tot{position:absolute;top:4px;right:5px;font-size:12px;color:var(--mu);font-weight:700}
+.ch{display:flex;flex-wrap:wrap;gap:3px}
+.ch i{font-style:normal;color:#fff;font-size:11px;font-weight:700;min-width:20px;text-align:center;border-radius:6px;padding:1px 4px}
+.hint{color:var(--mu);font-size:13px;margin:10px 2px}
+.lg{display:flex;flex-wrap:wrap;gap:8px}
+.lg span{display:flex;align-items:center;gap:5px;font-size:13px}
+.lg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:88vh;border-radius:16px 16px 0 0;padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sh h2{margin:0;font-size:17px;text-transform:capitalize}
+.x{border:1px solid var(--ln);background:var(--cd);border-radius:10px;padding:7px 12px;font-weight:600}
+.sheet input[type=search],textarea,.vi{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);font:inherit}
+.list{overflow:auto;flex:1}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;padding:7px 0;border-bottom:1px solid var(--ln)}
+.row[hidden]{display:none}
+.nm{font-size:13px;font-weight:600;min-width:150px;flex:1}
+.vs{display:flex;gap:4px}
+.vb{min-width:54px;padding:5px 4px;line-height:1.15;border-radius:9px;border:2px solid var(--c);background:transparent;font-weight:700;font-size:13px}
+.vb b,.vb small{display:block}
+.vb small{font-size:10px;font-weight:600}
+.vb.on{background:var(--c);color:#fff}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kp div{background:var(--cd);border-radius:12px;padding:10px;text-align:center}
+.kp b{display:block;font-size:26px;color:var(--ac)}
+.kp span{font-size:12px;color:var(--mu)}
+.br{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 28px;align-items:center;gap:8px;padding:4px 0}
+.br.z{opacity:.45}
+.br .nm{min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{background:var(--cd);border-radius:6px;height:12px;overflow:hidden}
+.bar u{display:block;height:100%;background:var(--ac);border-radius:6px}
+.br b{text-align:right}
+.st h3{margin:16px 0 6px;font-size:15px}
+.vi{margin-bottom:6px}
+.sv{margin-top:8px;padding:11px 16px;border:0;border-radius:10px;background:var(--ac);color:var(--bg);font-weight:700}
+</style></head>
+<body><div id="app"></div>
+<script>
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIA=["L","M","X","J","V","S","D"],DL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const VC=["#3b82f6","#16a34a","#f97316","#a855f7","#0891b2"];
+const P0=["ABEL FRANCISCO MINGORANCE","ALDAIR ALESSANDRE CARDENAS MICHE","ALEJANDRO AYALA MARTINEZ","ÁLVARO MALDONADO MARTÍNEZ","ALVARO PRADOS GOMEZ","ANDRÉS MAURICIO MINA PINEDA","ANTONIO DAVID TEBA JIMÉNEZ","BALDUINO RAMIREZ HIDALGO","DIEGO ALEXANDER PIRAQUIVE GUEVARA","FAUSTO LIRIO ORTEGA","FRANCISCO CORTES CALVO","FRANCISCO JESÚS NIETO LÓPEZ","ISMAEL MELGAREJO HEREDIA","JESUS ENRIQUE MONROY OVIEDO","JESÚS GALINDO JIMÉNEZ","JOSE FERNÁNDEZ FERNÁNDEZ","KEVIN STEVEN NAVAS MANDON","LEONEL FERNANDO CHILIQUINGA LOPEZ","MICHAEL ANTONIO RODRIGUEZ VALENCIA","MOHAMED EL HIJO","MOHAMMED LEMRABET","MOUAD FARAJ AL BSIR","RAFAEL RODRÍGUEZ GARCÍA","SANTIAGO ENRIQUE ALFONZO ROSILLO","SERGIO BENÍTEZ HERNÁNDEZ","YEFERSON IGNACIO ESCOBAR RUIZ","BRIAN LEE BENNETT TORRES","RAUL RODRIGUEZ UREÑA"];
+const $=s=>document.querySelector(s);
+const DV=["V1 3500","V2 Furgoneta","V3 Furgoneta","V4 3500","V5 Furgoneta"];
+const vl=x=>{const i=x.indexOf(" ");return i<0?`<b>${esc(x)}</b>`:`<b>${esc(x.slice(0,i))}</b><small>${esc(x.slice(i+1))}</small>`};
+const fixV=()=>{cfg.vehicles=DV.map((d,i)=>cfg.vehicles[i]||d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls=(k,v)=>{try{if(v===undefined){const r=localStorage.getItem("cj:"+k);return r?JSON.parse(r):null}localStorage.setItem("cj:"+k,JSON.stringify(v))}catch(e){return null}};
+const ser=o=>Object.entries(o).map(([k,v])=>k+"|"+v);
+const des=a=>{const o={};(a||[]).forEach(s=>{const i=s.lastIndexOf("|");o[s.slice(0,i)]=+s.slice(i+1)});return o};
+let cfg={people:P0,vehicles:[...DV]},data={},now=new Date(),y=now.getFullYear(),m=now.getMonth(),tab="cal",sel=null,q="",db=null,tm={};
+const key=()=>y+"-"+String(m+1).padStart(2,"0");
+function persist(p,val){ls(p,val);clearTimeout(tm[p]);tm[p]=setTimeout(()=>{db&&db.doc("cuadrante/"+p).set(val).catch(()=>{})},400)}
+async function loadMonth(k){
+  data[k]=des(ls("m-"+k));
+  if(db){try{const s=await db.doc("cuadrante/m-"+k).get();if(s.exists)data[k]=des(s.data().e)}catch(e){}}
+}
+function setV(d,p,v){const k=key(),o=data[k]||(data[k]={}),id=d+"|"+p;if(o[id]===v)delete o[id];else o[id]=v;persist("m-"+k,{e:ser(o)})}
+function legend(){return `<div class=lg>${cfg.vehicles.map((v,i)=>`<span><i style="background:${VC[i]}"></i>${esc(v)}</span>`).join("")}</div>`}
+function cal(){
+  const o=data[key()]||{},first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),t=new Date(),c={};
+  for(const id in o){const d=+id.slice(0,id.indexOf("|"));(c[d]=c[d]||[0,0,0,0,0])[o[id]]++}
+  let h=DIA.map(d=>`<div class=wd>${d}</div>`).join("")+"<div></div>".repeat(first);
+  for(let d=1;d<=n;d++){
+    const a=c[d]||[],tot=a.reduce((s,x)=>s+x,0),we=(first+d-1)%7>4,td=t.getFullYear()==y&&t.getMonth()==m&&t.getDate()==d;
+    h+=`<button class="day${we?" we":""}${td?" td":""}" data-a=day data-d=${d}><b>${d}</b>${tot?`<span class=tot>${tot}</span>`:""}<span class=ch>${a.map((x,i)=>x?`<i style="background:${VC[i]}">${x}</i>`:"").join("")}</span></button>`;
+  }
+  return `<div class=grid>${h}</div><p class=hint>Toca un día para apuntar quién va y en qué vehículo. El número de la esquina son las personas de ese día.</p>${legend()}`;
+}
+function panel(){
+  const o=data[key()]||{},d=sel,dt=new Date(y,m,d);
+  const n=Object.keys(o).filter(id=>id.startsWith(d+"|")).length;
+  const rows=cfg.people.map(p=>{const v=o[d+"|"+p];return `<div class=row data-n="${esc(p.toLowerCase())}"><span class=nm>${esc(p)}</span><span class=vs>${cfg.vehicles.map((x,i)=>`<button class="vb${v===i?" on":""}" style="--c:${VC[i]}" data-a=v data-i=${i} data-p="${esc(p)}">${vl(x)}</button>`).join("")}</span></div>`}).join("");
+  return `<div class=ov data-a=ov><div class=sheet><div class=sh><h2>${DL[dt.getDay()]} ${d} de ${MES[m]} · van ${n}</h2><button class=x data-a=close>Listo</button></div><input type=search id=q placeholder="Buscar persona…" value="${esc(q)}"><div class=list>${rows}</div></div></div>`;
+}
+function stats(){
+  const o=data[key()]||{},cnt={},vc=[0,0,0,0,0],ds=new Set();
+  for(const id in o){const i=id.indexOf("|");cnt[id.slice(i+1)]=(cnt[id.slice(i+1)]||0)+1;vc[o[id]]++;ds.add(id.slice(0,i))}
+  const rows=cfg.people.map(p=>[p,cnt[p]||0]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),mx=Math.max(1,...rows.map(r=>r[1]));
+  const sum=vc.reduce((s,x)=>s+x,0),dist=rows.filter(r=>r[1]).length;
+  return `<div class=st><div class=kp><div><b>${sum}</b><span>viajes de personas</span></div><div><b>${dist}</b><span>personas distintas</span></div><div><b>${ds.size}</b><span>días con salida</span></div></div>
+  <h3>Veces que ha ido cada persona en ${MES[m]}</h3>${rows.map(([p,v])=>`<div class="br${v?"":" z"}"><span class=nm title="${esc(p)}">${esc(p)}</span><span class=bar><u style="width:${v/mx*100}%"></u></span><b>${v}</b></div>`).join("")}
+  <h3>Salidas por vehículo</h3><div class=lg>${cfg.vehicles.map((v,i)=>`<span><i style="background:${VC[i]}"></i>${esc(v)}: <b>${vc[i]}</b></span>`).join("")}</div></div>`;
+}
+function setts(){
+  return `<div class=st><h3>Personas (una por línea)</h3><textarea id=tp rows=12>${esc(cfg.people.join("\n"))}</textarea>
+  <h3>Vehículos (nombre o matrícula)</h3>${cfg.vehicles.map((v,i)=>`<input class=vi id=v${i} value="${esc(v)}" maxlength=16>`).join("")}
+  <button class=sv data-a=save>Guardar cambios</button><p class=hint>Lo que apuntas se guarda solo al instante.</p></div>`;
+}
+function render(){
+  const old=$(".list"),st=old?old.scrollTop:0;
+  $("#app").innerHTML=`<div class=top><button class=nv data-a=prev aria-label="Mes anterior">‹</button><h1>${MES[m]} ${y}</h1><button class=nv data-a=next aria-label="Mes siguiente">›</button></div>
+  <div class=tabs>${[["cal","Calendario"],["st","Estadísticas"],["set","Ajustes"]].map(([k,t])=>`<button class="${tab==k?"on":""}" data-a=tab data-t=${k}>${t}</button>`).join("")}</div>`
+  +(tab=="cal"?cal():tab=="st"?stats():setts())+(sel?panel():"");
+  const l=$(".list");if(l)l.scrollTop=st;
+  if(q)document.querySelectorAll(".row").forEach(r=>r.hidden=!r.dataset.n.includes(q.toLowerCase()));
+}
+async function go(dm){m+=dm;if(m<0){m=11;y--}if(m>11){m=0;y++}sel=null;q="";await loadMonth(key());render()}
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;
+  if(a=="ov"&&e.target!==el)return;
+  if(a=="prev")go(-1);else if(a=="next")go(1);
+  else if(a=="tab"){tab=el.dataset.t;sel=null;render()}
+  else if(a=="day"){sel=+el.dataset.d;q="";render()}
+  else if(a=="close"||a=="ov"){sel=null;render()}
+  else if(a=="v"){setV(sel,el.dataset.p,+el.dataset.i);render()}
+  else if(a=="save"){
+    const p=$("#tp").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    cfg={people:p.length?p:cfg.people,vehicles:cfg.vehicles.map((v,i)=>$("#v"+i).value.trim()||v)};
+    persist("config",cfg);tab="cal";render();
+  }
+});
+document.addEventListener("input",e=>{
+  if(e.target.id=="q"){q=e.target.value;document.querySelectorAll(".row").forEach(r=>r.hidden=!r.dataset.n.includes(q.toLowerCase()))}
+});
+(async()=>{
+  const c=ls("config");if(c)cfg=c;fixV();
+  data[key()]=des(ls("m-"+key()));render();
+  try{db=await window.claude?.use("db")}catch(e){}
+  if(!db)return;
+  try{const s=await db.doc("cuadrante/config").get();if(s.exists){const d=s.data();cfg={people:[...d.people],vehicles:[...d.vehicles]};fixV()}}catch(e){}
+  await loadMonth(key());render();
+})();
+</script></body></html>
